@@ -1,0 +1,16 @@
+--- a/src/View/Helper/TagCount.php
++++ b/src/View/Helper/TagCount.php
+@@ -229,9 +229,10 @@
+             /** @var \Omeka\Api\Adapter\AbstractResourceEntityAdapter $adapter */
+             $adapter = $this->adapterManager->get($resourceNameF);
+ 
+-            // TODO Get the qb from the adapter.
+-            $subQb = $adapter->getEntityManager()
+-                ->createQueryBuilder()
++            // Omeka S 4.2+ adapters need their own query builder (createAlias()).
++            $subQb = (method_exists($adapter, 'createQueryBuilder')
++                    ? $adapter->createQueryBuilder()
++                    : $adapter->getEntityManager()->createQueryBuilder())
+                 ->select('omeka_root.id')
+                 ->from($entityClassF, 'omeka_root');
+             $adapter->buildBaseQuery($subQb, $query);

@@ -1,0 +1,13 @@
+--- a/Module.php
++++ b/Module.php
+@@ -42,6 +42,10 @@
+             return;
+         }
+         $view = $event->getTarget();
++        // Some site pages (e.g. Universal Viewer's full-screen player) have no site in the view.
++        if (empty($view->site)) {
++            return;
++        }
+         $view->headLink()->appendStylesheet($view->url('site/css-editor', [
+             'site-slug' => $view->site->slug(),
+         ]));

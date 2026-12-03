@@ -1,0 +1,14 @@
+--- a/Module.php
++++ b/Module.php
+@@ -2,6 +2,11 @@
+ 
+ namespace Feed;
+ 
++// Omeka S 4 no longer ships laminas-feed; load the copy bundled with this module.
++if (file_exists(__DIR__ . '/vendor/autoload.php')) {
++    require_once __DIR__ . '/vendor/autoload.php';
++}
++
+ if (!class_exists(\Generic\AbstractModule::class)) {
+     require file_exists(dirname(__DIR__) . '/Generic/AbstractModule.php')
+         ? dirname(__DIR__) . '/Generic/AbstractModule.php'
